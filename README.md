@@ -2,15 +2,21 @@
 
 Uruchomienie:
 
-```docker compose up -d --build```
+```bash
+docker compose up -d --build
+```
 
 Zatrzymanie:
 
-```docker compose down``` 
+```bash
+docker compose down
+``` 
 
 Zatrzymanie z usunieciem woluminu:
 
-```docker compose down -v```
+```bash
+docker compose down -v
+```
 
 Strona dostępna jest pod: http://127.0.0.1:8080
 
