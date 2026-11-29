@@ -1,103 +1,177 @@
 :root, [data-theme="default"] {
-  --bg-main: #121318;
-  --bg-header: #1E2029;
-  --text-powrot: white;
-  --text-main: #F0F2F5;
+  --text-header:white;
+  --text-footer:black;
+  --text-login:white;
+  --text-nav:white;
+  --text-credits: black;
+  --text-info:white;
+  --bg-main: #0D0E12;
+  --game-card: #1F232B;
+  --bg-header: #16181E;
+  --info-card: #2D323D;
   --bg-login: #E10600;
-  --bg-footer: #9b0500;
+  --bg-footer: #D0D4DC;
+  --color-flip: invert(1);
 }
 
 [data-theme="ferrari"] {
-  --text-powrot: black;
-  --text-header: black;
+  --text-header: white;
   --text-footer: black;
   --text-login: white;
-  --bg-main: #121318;
-  --game-card: #AB0C0F;
-  --bg-header: #DADADA;
-  --info-card: #151415;
-  --bg-login: #114AC6;
-  --bg-footer: #E0B544;
+  --text-nav:white;
+  --text-credits: black;
+  --text-info:black;
+  --bg-main: #140808;
+  --game-card: #b81d24;
+  --bg-header: #241213;
+  --info-card: #e6e3e1;
+  --bg-login: #ff2800;
+  --bg-footer: #f5c518;
 }
 
 [data-theme="mclaren"] {
-  --text-powrot: white;
   --text-header: white;
   --text-footer: white;
   --text-login: white;
-  --bg-main: #020102;
-  --game-card: #DD6B20;
-  --bg-header: #196584;
-  --info-card: #151415;
-  --bg-login: #443E9C;
-  --bg-footer: #FCA058;
+  --text-nav:white;
+  --text-info:white;
+  --text-credits: white;
+  --bg-main: #111113;
+  --game-card: #E06D10;
+  --bg-header: #1E1F22;
+  --info-card: #2C2E33;
+  --bg-login: #0077B6;
+  --bg-footer: #F28500;
 }
 
 [data-theme="mercedes"] {
-  --text-powrot: white;
   --text-header: white;
   --text-footer: black;
   --text-login: black;
-  --bg-main: #0C0B0C;
-  --game-card: #137E77;
-  --bg-header: #272627;
-  --info-card: #6D6A6C;
-  --bg-login: #31BFB5;
-  --bg-footer: #C6C6C6;
+  --text-info:white;
+  --text-nav:white;
+  --text-credits: black;
+  --bg-main: #0b0d0e;
+  --game-card: #117a73;
+  --bg-header: #1c2022;
+  --info-card: #383e42;
+  --bg-login: #00d2be;
+  --bg-footer: #b8c0c4;
 }
 
 [data-theme="redbull"] {
-  --bg-main: #080D1A;
-  --bg-header: #121929;
-  --bg-login: #3671C6;
-  --bg-footer: #E10600;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: white;
+  --text-nav:white;
+  --text-credits: black;
+  --bg-main: #080E1E;
+  --game-card: #12285C;
+  --bg-header: #0D1836;
+  --info-card: #1D3B82;
+  --bg-login: #E11D38;
+  --bg-footer: #FCD116;
 }
 
 [data-theme="astonmartin"] {
-  --bg-main: #07120E;
-  --bg-header: #10211A;
-  --bg-login: #005F41;
-  --bg-footer: #CEDC00;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: black;
+  --text-credits: black;
+  --text-info:white;
+  --text-nav:white;
+  --bg-main: #071410;
+  --game-card: #0E5A47;
+  --bg-header: #122923;
+  --info-card: #1B3B33;
+  --bg-login: #CEDC00;
+  --bg-footer: #8CA39C;
 }
 
 [data-theme="alpine"] {
-  --bg-main: #0B1017;
-  --bg-header: #141C28;
-  --bg-login: #0090FF;
-  --bg-footer: #FF87BC;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: white;
+  --text-nav:white;
+  --text-info:white;
+  --text-credits: black;
+  --bg-main: #0D131F;
+  --game-card: #1868B7;
+  --bg-header: #162238;
+  --info-card: #263859;
+  --bg-login: #F375B5;
+  --bg-footer: #A8C4E0;
 }
 
 [data-theme="williams"] {
-  --bg-main: #07101E;
-  --bg-header: #101B2E;
-  --bg-login: #00A0DE;
-  --bg-footer: #FFFFFF;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: white;
+  --text-nav:white;
+  --text-credits: black;
+  --bg-main: #070F26;
+  --game-card: #0D35B8;
+  --bg-header: #0B1B54;
+  --info-card: #1C75BC;
+  --bg-login: #38BDF8;
+  --bg-footer: #D6DEE8;
 }
 
 [data-theme="vcarb"] {
-  --bg-main: #0B1220;
-  --bg-header: #141E33;
-  --bg-login: #6692FF;
-  --bg-footer: #FFFFFF;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: white;
+  --text-nav:white;
+  --text-info:black;
+  --text-credits: black;
+  --bg-main: #0E1526;
+  --game-card: #1648A8;
+  --bg-header: #17233D;
+  --info-card: #E4E8F0;
+  --bg-login: #E11D38;
+  --bg-footer: #B8C2D4;
 }
 
 [data-theme="audi"] {
-  --bg-main: #0A140C;
-  --bg-header: #122116;
-  --bg-login: #52E252;
-  --bg-footer: #1E1E1E;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: white;
+  --text-nav:white;
+  --text-info:black;
+  --text-credits: black;
+  --bg-main: #0F1012;
+  --game-card: #D62828;
+  --bg-header: #1F2124;
+  --info-card: #A6ABB2;
+  --bg-login: #F03232;
+  --bg-footer: #CFD3D8;
 }
 
 [data-theme="haas"] {
-  --bg-main: #141414;
-  --bg-header: #222222;
-  --bg-login: #E6002B;
-  --bg-footer: #B6BABD;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: white;
+  --text-nav:white;
+  --text-info:black;
+  --text-credits: black;
+  --bg-main: #121316;
+  --game-card: #C81E2B;
+  --bg-header: #222428;
+  --info-card: #DCDFE4;
+  --bg-login: #E62E3D;
+  --bg-footer: #9CA2AC;
 }
 
 [data-theme="cadillac"] {
-  --bg-main: #0B0E14;
-  --bg-header: #151A24;
-  --bg-login: #C5A059;
-  --bg-footer: #004D98;
+  --text-header: white;
+  --text-footer: black;
+  --text-login: white;
+  --text-nav:white;
+  --text-credits: black;
+  --bg-main: #09090B;
+  --game-card: #2B2D33;
+  --bg-header: #16171A;
+  --info-card: #585C66;
+  --bg-login: #D4D7DF;
+  --bg-footer: #9499A6;
 }
