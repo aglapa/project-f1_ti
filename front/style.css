@@ -2,7 +2,7 @@ body
 {
     background-color: var(--bg-main);
     text-align: center;
-    font-family: 'Montserrat', sans-serif
+    font-family: 'Montserrat', sans-serif;
 }
 header{
     background-color: var(--bg-header);
