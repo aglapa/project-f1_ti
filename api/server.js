@@ -14,7 +14,7 @@ const pool = mysql.createPool({
 
 app.get('/f1_tracks', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT * FROM tory');
+    const [rows] = await pool.query('SELECT * FROM f1_tracks');
     res.json(rows);
   } catch (err) {
     console.error(err);
