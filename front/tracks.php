@@ -32,7 +32,32 @@
     </div>
     <div id="content-srodkowy">
         <h1 style="color: white;">Connections</h1>
-        <p>tutaj będzie cały gameplay trybu tory</p>
+        <?php
+            $servername = getenv('DB_HOST');
+            $username = getenv('DB_USER');
+            $password = getenv('DB_PASSWORD');
+            $dbname = getenv('DB_NAME');
+
+            $conn = new mysqli($servername, $username, $password, $dbname);
+
+            if ($conn->connect_error) {
+                die("Connection failed: " . $conn->connect_error);
+            }
+
+            $sql = "SELECT * FROM f1_tracks";
+            $result = $conn->query($sql);
+
+            if ($result->num_rows > 0) {
+                while($row = $result->fetch_assoc()) {
+                    echo "<p>" . $row["nazwa"] . "</p>";
+                    echo "<img src='" . $row["obraz"] . "' alt='" . $row["obraz"] . "'>";
+                }
+            } else {
+                echo "0 results";
+            }
+
+            $conn->close();
+        ?>
     </div>
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="credits.html">Credits/Atrybucje</a></p>
