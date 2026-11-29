@@ -9,11 +9,12 @@ const pool = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  charset: 'utf8mb4',
 });
 
-app.get('/tracks', async (req, res) => {
+app.get('/f1_tracks', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT * FROM tory');
+    const [rows] = await pool.query('SELECT * FROM f1_tracks');
     res.json(rows);
   } catch (err) {
     console.error(err);
