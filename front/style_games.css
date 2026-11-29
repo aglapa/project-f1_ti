@@ -1,0 +1,64 @@
+body
+{
+    background-color: var(--bg-main);
+    text-align: center;
+    font-family: 'Montserrat', sans-serif
+}
+header{
+    background-color: var(--bg-header);
+    width: 70%;
+    height: 50px;
+    float: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px 0px 0px 15px;
+    padding-bottom: 5px;
+}
+#link_header{
+    color: var(--text-header);
+    text-decoration: none;
+}
+#motywy{
+    background-color: var(--bg-motives);
+    color: var(--text-motives);
+    width: 30%;
+    height: 50px;
+    float: right;
+    border-radius: 0px 15px 15px 0px;
+    padding-bottom: 5px;
+}
+#content-srodkowy{
+    float:left;
+    width: 100%;
+    background-color: var(--game-card);
+    color: var(--text-nav);
+    align-content: center;
+    min-height: 660px;
+    height: fit-content;
+    overflow: hidden;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-radius: 15px 15px 15px 15px;
+}
+footer{
+    background-color: var(--bg-footer);
+    color: var(--text-footer);
+    width: 100%;
+    height: fit-content;
+    clear: both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px 15px 15px 15px;
+    padding-top: 5px;
+}
+#link_footer{
+    color: var(--text-credits);
+    text-decoration: none;
+}
+img{
+    width: 60%;
+    height: 60%;
+    filter: var(--color-flip);
+}
