@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/mode_tracks_logic.php';
+?>
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -31,33 +34,40 @@
         </p>
     </div>
     <div id="content-srodkowy">
-        <h1 style="color: white;">Connections</h1>
-        <?php
-            $servername = getenv('DB_HOST');
-            $username = getenv('DB_USER');
-            $password = getenv('DB_PASSWORD');
-            $dbname = getenv('DB_NAME');
+        <h1 style="color: white;">Zgadnij tor</h1>
+        <p>Runda: <strong><?= $round ?> / <?= $maxRounds ?></strong> | Punkty: <strong><?= $score ?></strong> | Życia: <strong><?= $lives ?></strong></p>
 
-            $conn = new mysqli($servername, $username, $password, $dbname);
+        <?php if ($message !== ""): ?>
+            <p><strong><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></strong></p>
+        <?php endif; ?>
 
-            if ($conn->connect_error) {
-                die("Connection failed: " . $conn->connect_error);
-            }
+        <?php if ($gameOver !== null): ?>
+            <h2>
+                <?= $gameOver === 'won' ? 'Ukończono wszystkie rundy!' : 'Koniec gry!' ?>
+            </h2>
+            <p>Twój wynik: <strong><?= $score ?> / <?= $maxRounds ?></strong></p>
+            <form method="post">
+                <button type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
+            </form>
+        <?php elseif ($currentTrack): ?>
+            <img style="width:400px; height:auto;"
+                src="<?= htmlspecialchars($currentTrack['obraz'], ENT_QUOTES, 'UTF-8') ?>"
+                alt="Zgadnij tor F1">
 
-            $sql = "SELECT * FROM f1_tracks";
-            $result = $conn->query($sql);
-
-            if ($result->num_rows > 0) {
-                while($row = $result->fetch_assoc()) {
-                    echo "<p>" . $row["nazwa"] . "</p>";
-                    echo "<img src='" . $row["obraz"] . "' alt='" . $row["obraz"] . "'>";
-                }
-            } else {
-                echo "0 results";
-            }
-
-            $conn->close();
-        ?>
+            <form method="post">
+                <select name="guess_id" required>
+                    <option value="">-- Wybierz tor --</option>
+                    <?php foreach ($allTracks as $track): ?>
+                        <option value="<?= (int) $track['id'] ?>">
+                            <?= htmlspecialchars($track['nazwa'], ENT_QUOTES, 'UTF-8') ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <button class="przycisk_potwierdz" type="submit">Zgadnij</button>
+            </form>
+        <?php else: ?>
+            <p>Za mało torów w bazie danych, aby rozegrać rundy.</p>
+        <?php endif; ?>
     </div>
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="credits.html">Credits/Atrybucje</a></p>
