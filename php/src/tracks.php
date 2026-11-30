@@ -6,14 +6,14 @@ require_once __DIR__ . '/mode_tracks_logic.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style_games.css">
-    <link rel="stylesheet" href="themes.css">
+    <link rel="stylesheet" href="/css/style_games.css">
+    <link rel="stylesheet" href="/css/themes.css">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <title>Gry o F1 - Tory</title>
 </head>
 <body>
     <header>
-        <h1><a id="link_header" href="index.html">Gry o F1</a></h1>
+        <h1><a id="link_header" href="/index.html">Gry o F1</a></h1>
     </header>
     <div id="motywy">
         <p>Wybierz swój motyw:
@@ -70,8 +70,8 @@ require_once __DIR__ . '/mode_tracks_logic.php';
         <?php endif; ?>
     </div>
     <footer>
-        <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="credits.html">Credits/Atrybucje</a></p>
+        <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="/credits.html">Credits/Atrybucje</a></p>
     </footer>
-    <script src="switcher.js"></script>
+    <script src="/switcher.js"></script>
 </body>
 </html>
