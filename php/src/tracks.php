@@ -72,6 +72,6 @@ require_once __DIR__ . '/mode_tracks_logic.php';
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="/credits.html">Credits/Atrybucje</a></p>
     </footer>
-    <script src="/switcher.js"></script>
+    <script src="js/switcher.js"></script>
 </body>
 </html>
