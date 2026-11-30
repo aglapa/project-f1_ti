@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="themes.css">
+    <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+    <title>Gry o F1</title>
+    <script src="next_race.js"></script>
+</head>
+<body onload="next_race()">
+    <header>
+        <h1><a id="link_header" href="index.html">Gry o F1</a></h1>
+    </header>
+    <div id="motywy">
+        <p>Wybierz swój motyw:
+            <select id="theme-select">
+                <option value="default">Default F1</option>
+                <option value="ferrari">Ferrari</option>
+                <option value="mclaren">McLaren</option>
+                <option value="mercedes">Mercedes</option>
+                <option value="redbull">Red Bull</option>
+                <option value="astonmartin">Aston Martin</option>
+                <option value="alpine">Alpine</option>
+                <option value="williams">Williams</option>
+                <option value="vcarb">RB (VCARB)</option>
+                <option value="audi">Audi</option>
+                <option value="haas">Haas</option>
+                <option value="cadillac">Cadillac</option>
+            </select>
+        </p>
+    </div>
+    <div id="content-srodkowy">
+        <nav id="pole-gier">
+            <h2>Tryby gier</h2>
+            <div id="zgadnij-kierowce">
+                <p><a href="guess-driver.html"><img src="images/zgadnij_kierowce_clr.png" alt="Zgadnij kierowce"></a></p>
+            </div>
+            <div id="connections">
+                <p><a href="connections.html"><img src="images/connections_clr.png" alt="Connections"></a></p>
+            </div>
+            <div id="tory"><p><a href="tracks.html"><img src="images/zgadnij_tor_clr.png" alt="Zgadnij tor"></a></p></div>
+            <div id="cytaty"><p><a href="quotes.html"><img src="images/cytaty_clr.png" alt="Zgadnij cytat"></a></p></div>
+        </nav>
+        <div id="info">
+        </div>
+    </div>
+    <footer>
+        <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="credits.html">Credits/Atrybucje</a></p>
+    </footer>
+    <script src="switcher.js"></script>
+</body>
+</html>

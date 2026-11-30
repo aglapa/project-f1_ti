@@ -1,15 +1,15 @@
 :root, [data-theme="default"] {
   --text-header:white;
   --text-footer:black;
-  --text-login:white;
   --text-nav:white;
   --text-credits: black;
   --text-info:white;
+  --text-motives:white;
   --bg-main: #0D0E12;
   --game-card: #1F232B;
   --bg-header: #16181E;
   --info-card: #2D323D;
-  --bg-login: #E10600;
+  --bg-motives: #E10600;
   --bg-footer: #D0D4DC;
   --color-flip: invert(1);
 }
@@ -17,161 +17,161 @@
 [data-theme="ferrari"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-credits: black;
   --text-info:black;
+  --text-motives:white;
   --bg-main: #140808;
   --game-card: #b81d24;
   --bg-header: #241213;
   --info-card: #e6e3e1;
-  --bg-login: #ff2800;
+  --bg-motives: #ff2800;
   --bg-footer: #f5c518;
 }
 
 [data-theme="mclaren"] {
   --text-header: white;
   --text-footer: white;
-  --text-login: white;
   --text-nav:white;
   --text-info:white;
   --text-credits: white;
+  --text-motives:white;
   --bg-main: #111113;
   --game-card: #E06D10;
   --bg-header: #1E1F22;
   --info-card: #2C2E33;
-  --bg-login: #0077B6;
+  --bg-motives: #0077B6;
   --bg-footer: #F28500;
 }
 
 [data-theme="mercedes"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: black;
   --text-info:white;
   --text-nav:white;
   --text-credits: black;
+  --text-motives:black;
   --bg-main: #0b0d0e;
   --game-card: #117a73;
   --bg-header: #1c2022;
   --info-card: #383e42;
-  --bg-login: #00d2be;
+  --bg-motives: #00d2be;
   --bg-footer: #b8c0c4;
 }
 
 [data-theme="redbull"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-credits: black;
+  --text-motives:white;
   --bg-main: #080E1E;
   --game-card: #12285C;
   --bg-header: #0D1836;
   --info-card: #1D3B82;
-  --bg-login: #E11D38;
+  --bg-motives: #E11D38;
   --bg-footer: #FCD116;
 }
 
 [data-theme="astonmartin"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: black;
   --text-credits: black;
   --text-info:white;
   --text-nav:white;
+  --text-motives:black;
   --bg-main: #071410;
   --game-card: #0E5A47;
   --bg-header: #122923;
   --info-card: #1B3B33;
-  --bg-login: #CEDC00;
+  --bg-motives: #CEDC00;
   --bg-footer: #8CA39C;
 }
 
 [data-theme="alpine"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-info:white;
   --text-credits: black;
+  --text-motives:white;
   --bg-main: #0D131F;
   --game-card: #1868B7;
   --bg-header: #162238;
   --info-card: #263859;
-  --bg-login: #F375B5;
+  --bg-motives: #F375B5;
   --bg-footer: #A8C4E0;
 }
 
 [data-theme="williams"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-credits: black;
+  --text-motives:black;
   --bg-main: #070F26;
   --game-card: #0D35B8;
   --bg-header: #0B1B54;
   --info-card: #1C75BC;
-  --bg-login: #38BDF8;
+  --bg-motives: #38BDF8;
   --bg-footer: #D6DEE8;
 }
 
 [data-theme="vcarb"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-info:black;
   --text-credits: black;
+  --text-motives:white;
   --bg-main: #0E1526;
   --game-card: #1648A8;
   --bg-header: #17233D;
   --info-card: #E4E8F0;
-  --bg-login: #E11D38;
+  --bg-motives: #E11D38;
   --bg-footer: #B8C2D4;
 }
 
 [data-theme="audi"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-info:black;
   --text-credits: black;
+  --text-motives:white;
   --bg-main: #0F1012;
   --game-card: #D62828;
   --bg-header: #1F2124;
   --info-card: #A6ABB2;
-  --bg-login: #F03232;
+  --bg-motives: #F03232;
   --bg-footer: #CFD3D8;
 }
 
 [data-theme="haas"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-info:black;
   --text-credits: black;
+  --text-motives:white;
   --bg-main: #121316;
   --game-card: #C81E2B;
   --bg-header: #222428;
   --info-card: #DCDFE4;
-  --bg-login: #E62E3D;
+  --bg-motives: #E62E3D;
   --bg-footer: #9CA2AC;
 }
 
 [data-theme="cadillac"] {
   --text-header: white;
   --text-footer: black;
-  --text-login: white;
   --text-nav:white;
   --text-credits: black;
+  --text-motives:black;
   --bg-main: #09090B;
   --game-card: #2B2D33;
   --bg-header: #16171A;
   --info-card: #585C66;
-  --bg-login: #D4D7DF;
+  --bg-motives: #D4D7DF;
   --bg-footer: #9499A6;
 }
