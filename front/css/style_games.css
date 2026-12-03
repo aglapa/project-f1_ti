@@ -62,3 +62,24 @@ img{
     height: 60%;
     filter: var(--color-flip);
 }
+.przycisk_potwierdz{
+    background-color: rgba(128, 128, 128, 0.18);
+    color: inherit;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.przycisk_potwierdz:hover {
+    background-color: rgba(128, 128, 128, 0.3);
+}
+.przycisk_potwierdz:active {
+    transform: scale(0.95);
+}
+.przycisk_potwierdz:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
