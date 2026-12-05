@@ -11,8 +11,7 @@ CREATE TABLE IF NOT EXISTS f1_drivers (
     pole_positions INT NOT NULL,
     najwyzsze_miejsce_kwalifikacje INT NOT NULL,
     mistrzostwa INT NOT NULL,
-    dnf INT NOT NULL,
-
+    dnf INT NOT NULL
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 INSERT INTO f1_drivers (id, imie_nazwisko, gp_udzial, punkty_kariera, zwyciestwa, najwyzsze_miejsce, podia, pole_positions, najwyzsze_miejsce_kwalifikacje, mistrzostwa, dnf) VALUES
