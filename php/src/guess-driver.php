@@ -10,41 +10,6 @@ require_once __DIR__ . '/mode_driver_logic.php';
     <link rel="stylesheet" href="/css/themes.css">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <title>Gry o F1 - Kierowcy</title>
-    <style>
-        .loldle-table {
-            width: 100%;
-            max-width: 1000px;
-            margin: 20px auto;
-            border-collapse: separate;
-            border-spacing: 6px;
-            color: #fff;
-        }
-        .loldle-table th,
-        .loldle-table td {
-            padding: 10px 8px;
-            text-align: center;
-            border-radius: 6px;
-            font-size: 0.9rem;
-        }
-        .loldle-table th {
-            background: rgba(0, 0, 0, 0.45);
-        }
-        .cell-exact {
-            background-color: #2e7d32;
-        }
-        .cell-higher,
-        .cell-lower {
-            background-color: #c62828;
-        }
-        .cell-driver-win {
-            background-color: #2e7d32;
-            font-weight: bold;
-        }
-        .cell-driver-wrong {
-            background-color: rgba(255, 255, 255, 0.12);
-            font-weight: bold;
-        }
-    </style>
 </head>
 <body>
     <header>
