@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 CREATE TABLE IF NOT EXISTS f1_connections (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     kategoria VARCHAR(100) NOT NULL,
@@ -16,7 +18,7 @@ INSERT INTO f1_connections (id, kategoria, slowo_1, slowo_2, slowo_3, slowo_4) V
 (6, 'Słynne zakręty na torach F1', 'Eau Rouge', '130R', 'Parabolica', 'Copse'),
 (7, 'Kierowcy, którzy zdobyli tylko jedno zwycięstwo w karierze', 'Pastor Maldonado', 'Pierre Gasly', 'Esteban Ocon', 'Robert Kubica'),
 (8, 'Flagi wyścigowe w F1', 'Żółta', 'Czerwona', 'Niebieska', 'Czarna'),
-(9, 'Kierowcy z numerem startowym będącym liczbą pierwszą', 'Sebastian Vettel (5)', 'Kimi Raikkonen (7)', 'Sergio Perez (11)', 'Alex Albon (23)'),
+(9, 'Kierowcy z numerem startowym będącym liczbą pierwszą', 'Sebastian Vettel', 'Kimi Raikkonen', 'Sergio Perez', 'Alex Albon'),
 (10, 'Nazwy kojarzące się z zwierzętami', 'Red Bull', 'Jaguar', 'Jordan', 'Ferrari'),
 (11, 'Kierowcy, którzy jeździli zarówno dla Ferrari, jak i dla McLarena', 'Niki Lauda', 'Alain Prost', 'Fernando Alonso', 'Carlos Sainz'),
 (12, 'Tory, których już nie ma w kalendarzu F1', 'Hockenheim', 'Nurburgring', 'Mugello', 'Kyalami');
