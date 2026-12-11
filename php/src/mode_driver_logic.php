@@ -3,6 +3,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/highscores_backup.php';
+
 $maxAttempts = 6;
 
 $servername = getenv('DB_HOST');

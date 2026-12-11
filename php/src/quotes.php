@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/mode_quotes_logic.php';
+require_once __DIR__ . '/score_ui.php';
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -44,6 +45,7 @@ require_once __DIR__ . '/mode_quotes_logic.php';
         <?php if ($gameOver !== null): ?>
             <h2>
                 <?= $gameOver === 'won' ? 'Ukończono wszystkie rundy!' : 'Koniec gry!' ?>
+                <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
             </h2>
             <p>Twój wynik: <strong><?= $score ?> / <?= $maxRounds ?></strong></p>
             <form method="post">
@@ -74,6 +76,7 @@ require_once __DIR__ . '/mode_quotes_logic.php';
         <?php else: ?>
             <p>Za mało cytatów w bazie danych, aby rozegrać rundy.</p>
         <?php endif; ?>
+        <?php renderScoreTable($topScores); ?>
     </div>
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="/pages/credits.html">Credits/Atrybucje</a></p>

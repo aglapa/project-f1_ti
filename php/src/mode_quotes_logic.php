@@ -3,6 +3,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/highscores_backup.php';
+
 $maxRounds  = 5;
 $startLives = 3;
 $tableName  = 'f1_quotes'; // zmień na nazwę swojej tabeli z cytatami
@@ -17,6 +19,7 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 $conn->set_charset("utf8mb4");
+restoreScoresIfEmpty($conn);
 
 function startNewQuotesGame(int $startLives): void {
     $_SESSION['quotes_game'] = [
@@ -28,6 +31,7 @@ function startNewQuotesGame(int $startLives): void {
         'game_over'      => null, // null | 'won' | 'lost'
         'show_hint'      => false,
     ];
+    $_SESSION['quotes_score_saved'] = false;
 }
 
 function pickNextQuote(mysqli $conn, string $tableName): ?int {
@@ -135,7 +139,10 @@ if ($personRes) {
         $persons[] = $r['osoba'];
     }
 }
-
+$canSave      = $state['game_over'] !== null;
+$scoreMessage = handleScoreSave($conn, 'quotes', (int) $state['score'], $canSave);
+$scoreSaved   = !empty($_SESSION['quotes_score_saved']);
+$topScores    = fetchTopScores($conn, 'quotes');
 $conn->close();
 
 $round    = (int) $state['round'];

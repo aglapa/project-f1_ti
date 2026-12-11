@@ -3,6 +3,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/highscores_backup.php';
+
 $maxRounds = 5;
 $startLives = 3;
 
@@ -16,6 +18,7 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 $conn->set_charset("utf8mb4");
+restoreScoresIfEmpty($conn);
 
 function startNewGame(int $startLives): void {
     $_SESSION['score'] = 0;
@@ -134,6 +137,7 @@ if (
         $stmt->bind_param("si", $nick, $s);
         $stmt->execute();
         $stmt->close();
+        backupScore($nick, $s, 'tracks');
         $_SESSION['score_saved'] = true;
         $scoreMessage = "Wynik zapisany!";
     }
