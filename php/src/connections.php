@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/mode_connections_logic.php';
+require_once __DIR__ . '/score_ui.php';
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -99,6 +100,7 @@ require_once __DIR__ . '/mode_connections_logic.php';
                     <?php else: ?>
                         <form method="post">
                             <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
+                            <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
                         </form>
                     <?php endif; ?>
                 </div>
@@ -175,17 +177,6 @@ require_once __DIR__ . '/mode_connections_logic.php';
             solvedList.appendChild(div);
         }
 
-        function showRestartButton() {
-            if (grid) grid.remove();
-            if (controlsEl) {
-                controlsEl.innerHTML = `
-                    <form method="post">
-                        <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
-                    </form>
-                `;
-            }
-        }
-
         if (grid) {
             grid.addEventListener('click', (e) => {
                 if (busy) return;
@@ -258,12 +249,12 @@ require_once __DIR__ . '/mode_connections_logic.php';
                         appendCategoryBanner(data.solved_category, false);
 
                         if (data.game_over === 'won') {
-                            showRestartButton();
+                            setTimeout(() => window.location.assign(window.location.pathname), 1200);
                             return;
                         }
                     } else if (data.game_over === 'lost') {
                         (data.remaining_categories || []).forEach(cat => appendCategoryBanner(cat, true));
-                        showRestartButton();
+                        setTimeout(() => window.location.assign(window.location.pathname), 1200);
                         return;
                     }
                 } catch (err) {

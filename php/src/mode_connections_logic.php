@@ -17,6 +17,7 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 $conn->set_charset("utf8mb4");
+restoreScoresIfEmpty($conn);
 
 $difficultyLevels = [
     1 => ['label' => 'Łatwy',         'color' => '#eab308', 'text' => '#111827'],
@@ -31,6 +32,7 @@ function startNewConnectionsGame(mysqli $conn, array $difficultyLevels): void {
     $_SESSION['conn_solved_ids']  = [];
     $_SESSION['conn_mistakes']    = 0;
     $_SESSION['conn_game_over']   = null; // null | 'won' | 'lost'
+    $_SESSION['conn_score_saved'] = false;
 
     $res = $conn->query("SELECT id, kategoria, slowo_1, slowo_2, slowo_3, slowo_4 FROM f1_connections ORDER BY RAND() LIMIT 4");
     $rows = [];
@@ -227,7 +229,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 if (empty($_SESSION['conn_categories']) || isset($_POST['restart'])) {
     startNewConnectionsGame($conn, $difficultyLevels);
 }
-
+$connGameOver = $_SESSION['conn_game_over'] ?? null;
+$connScore    = count($_SESSION['conn_solved_ids'] ?? [])
+              + ($connGameOver === 'won' ? ($maxMistakes - (int) ($_SESSION['conn_mistakes'] ?? 0)) : 0);
+$canSave      = $connGameOver !== null;
+$scoreMessage = handleScoreSave($conn, 'connections', $connScore, $canSave);
+$scoreSaved   = !empty($_SESSION['conn_score_saved']);
+$topScores    = fetchTopScores($conn, 'connections');
 $conn->close();
 
 $categories    = $_SESSION['conn_categories'] ?? [];

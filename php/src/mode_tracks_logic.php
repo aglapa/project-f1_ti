@@ -26,7 +26,7 @@ function startNewGame(int $startLives): void {
     $_SESSION['round'] = 1;
     $_SESSION['used_ids'] = [];
     $_SESSION['game_over'] = null; // null | 'won' | 'lost'
-    $_SESSION['score_saved'] = false;
+    $_SESSION['tracks_score_saved'] = false;
     unset($_SESSION['target_track_id']);
 }
 
@@ -119,40 +119,10 @@ if ($listRes) {
         $allTracks[] = $r;
     }
 }
-
-$scoreMessage = ""; // do zrozumienia jeszcze, do not merge to develop please
-
-if (
-    $_SERVER['REQUEST_METHOD'] === 'POST'
-    && isset($_POST['save_score'])
-    && $_SESSION['game_over'] !== null
-    && empty($_SESSION['score_saved'])
-) {
-    $nick = mb_substr(trim($_POST['nick'] ?? ''), 0, 20);
-    if ($nick === '') {
-        $scoreMessage = "Podaj nick.";
-    } else {
-        $s = (int) $_SESSION['score'];
-        $stmt = $conn->prepare("INSERT INTO f1_highscores (nick, score, mode) VALUES (?, ?, 'tracks')");
-        $stmt->bind_param("si", $nick, $s);
-        $stmt->execute();
-        $stmt->close();
-        backupScore($nick, $s, 'tracks');
-        $_SESSION['score_saved'] = true;
-        $scoreMessage = "Wynik zapisany!";
-    }
-}
-
-$topScores = [];
-$res = $conn->query("SELECT nick, score, created_at FROM f1_highscores
-                     WHERE mode = 'tracks'
-                     ORDER BY score DESC, created_at ASC LIMIT 10");
-if ($res) {
-    while ($r = $res->fetch_assoc()) {
-        $topScores[] = $r;
-    }
-}
-
+$canSave      = $_SESSION['game_over'] !== null;
+$scoreMessage = handleScoreSave($conn, 'tracks', (int) $_SESSION['score'], $canSave);
+$scoreSaved   = !empty($_SESSION['tracks_score_saved']);
+$topScores    = fetchTopScores($conn, 'tracks');
 $conn->close();
 
 $round     = (int) $_SESSION['round'];

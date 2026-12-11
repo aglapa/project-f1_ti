@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/mode_driver_logic.php';
+require_once __DIR__ . '/score_ui.php';
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -46,6 +47,7 @@ require_once __DIR__ . '/mode_driver_logic.php';
         <?php if ($driverGameOver !== null): ?>
             <h2 style="color: white;">
                 <?= $driverGameOver === 'won' ? 'Gratulacje, odgadnięto!' : 'Koniec gry!' ?>
+                <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
             </h2>
             <?php if ($targetDriver): ?>
                 <p style="color: white;">Szukany kierowca: <strong><?= htmlspecialchars($targetDriver['imie_nazwisko'], ENT_QUOTES, 'UTF-8') ?></strong></p>

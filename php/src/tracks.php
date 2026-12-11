@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/mode_tracks_logic.php';
+require_once __DIR__ . '/score_ui.php';
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -46,17 +47,7 @@ require_once __DIR__ . '/mode_tracks_logic.php';
                 <?= $gameOver === 'won' ? 'Ukończono wszystkie rundy!' : 'Koniec gry!' ?>
             </h2>
             <p>Twój wynik: <strong><?= $score ?> / <?= $maxRounds ?></strong></p>
-            <!-- do zrozumienia znowu -->
-             <?php if (empty($_SESSION['score_saved'])): ?>
-                <form method="post">
-                    <input type="text" name="nick" maxlength="20" placeholder="Twój nick" required>
-                    <button type="submit" name="save_score" value="1">Zapisz wynik</button>
-                </form>
-                <?php endif; ?>
-                <?php if ($scoreMessage !== ""): ?>
-                    <p><strong><?= htmlspecialchars($scoreMessage, ENT_QUOTES, 'UTF-8') ?></strong></p>
-                <?php endif; ?>
-            <!-- do tego momentu -->
+            <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
             <form method="post">
                 <button type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
             </form>
@@ -79,20 +70,7 @@ require_once __DIR__ . '/mode_tracks_logic.php';
         <?php else: ?>
             <p>Za mało torów w bazie danych, aby rozegrać rundy.</p>
         <?php endif; ?>
-        <!-- again, new stuff, do zrozumienia -->
-        <h2>Najlepsze wyniki</h2>
-        <table>
-            <tr><th>#</th><th>Nick</th><th>Punkty</th><th>Data</th></tr>
-            <?php foreach ($topScores as $i => $row): ?>
-                <tr>
-                    <td><?= $i + 1 ?></td>
-                    <td><?= htmlspecialchars($row['nick'], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td><?= (int) $row['score'] ?></td>
-                    <td><?= htmlspecialchars($row['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
-        <!-- endo nowego stuffu -->
+        <?php renderScoreTable($topScores); ?>
     </div>
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="/credits.html">Credits/Atrybucje</a></p>
