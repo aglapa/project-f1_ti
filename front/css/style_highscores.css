@@ -30,3 +30,14 @@
     border: 1px solid rgba(0, 0, 0, 0.20);
     margin: 20px 0;
 }
+@media (max-width: 560px) {
+    .highscores-table {
+        font-size: 0.8rem;
+        border-spacing: 1px;
+    }
+    .highscores-table th,
+    .highscores-table td {
+        padding: 5px 3px;
+    }
+}
+ 

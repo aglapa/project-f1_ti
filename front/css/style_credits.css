@@ -47,3 +47,40 @@ ul{
     margin: 0;
     padding: 0;
 }
+@media (max-width: 700px) {
+    header,
+    #back_to_main,
+    footer {
+        float: none;
+        width: 100%;
+        box-sizing: border-box;
+        height: auto;
+        min-height: 45px;
+        padding: 8px;
+    }
+    #glowny {
+        float: none;
+        box-sizing: border-box;
+        min-height: 70vh;
+        padding: 10px;
+    }
+}
+body {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    margin: 0;
+    padding: 8px;
+    box-sizing: border-box;
+}
+header,
+#back_to_main { width: auto; }
+footer { grid-column: 1 / -1; }
+#glowny { grid-column: 1 / -1; }
+@media (max-width: 700px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+    }
+}
