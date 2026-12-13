@@ -48,11 +48,11 @@ require_once __DIR__ . '/score_ui.php';
         <?php if ($driverGameOver !== null): ?>
             <h2 style="color: white;">
                 <?= $driverGameOver === 'won' ? 'Gratulacje, odgadnięto!' : 'Koniec gry!' ?>
-                <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
             </h2>
             <?php if ($targetDriver): ?>
                 <p style="color: white;">Szukany kierowca: <strong><?= htmlspecialchars($targetDriver['imie_nazwisko'], ENT_QUOTES, 'UTF-8') ?></strong></p>
             <?php endif; ?>
+            <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
             <form method="post">
                 <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
             </form>
@@ -100,6 +100,10 @@ require_once __DIR__ . '/score_ui.php';
                 </tbody>
             </table>
         <?php endif; ?>
+        <hr>
+        <div id="score-table">
+            <?php renderScoreTable($topScores); ?>
+        </div>
     </div>
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="/credits.html">Credits/Atrybucje</a></p>

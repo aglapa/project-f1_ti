@@ -99,13 +99,17 @@ require_once __DIR__ . '/score_ui.php';
                         <button type="button" class="przycisk_potwierdz" id="clear-btn">Odznacz</button>
                         <button type="button" class="przycisk_potwierdz" id="submit-btn" disabled>Sprawdź (0/4)</button>
                     <?php else: ?>
+                        <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
                         <form method="post">
                             <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
-                            <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
                         </form>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
+            <hr>
+        </div>
+        <div id="score-table">
+            <?php renderScoreTable($topScores); ?>
         </div>
     </div>
 

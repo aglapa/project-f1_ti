@@ -77,7 +77,7 @@ require_once __DIR__ . '/score_ui.php';
             <hr>
         <div id="score-table">
             <?php else: ?>
-                <p>Za mało torów w bazie danych, aby rozegrać rundy.</p>
+                <p>Za mało cytatów.</p>
             <?php endif; ?>
             <?php renderScoreTable($topScores); ?>
         </div>
