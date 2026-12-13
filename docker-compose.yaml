@@ -13,6 +13,8 @@ services:
 
   api:
     build: ./api
+    ports:
+      - "127.0.0.1:3000:3000"
     environment:
       DB_HOST: db
       DB_USER: ${MYSQL_USER}

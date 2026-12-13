@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="css/themes.css">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <title>Gry o F1</title>
-    <script src="js/next_race.js"></script>
+    <script src="js/next_race.js" defer></script>
 </head>
-<body onload="next_race()">
+<body>
     <header>
         <h1><a id="link_header" href="index.html">Gry o F1</a></h1>
     </header>
@@ -44,6 +44,8 @@
             <div id="cytaty"><p><a href="/quotes.php"><img src="images/cytaty_clr.png" alt="Zgadnij cytat"></a></p></div>
         </nav>
         <div id="info">
+            <h2>Następny wyścig</h2>
+            <div id="next-race">Ładowanie…</div>
         </div>
     </div>
     <footer>
