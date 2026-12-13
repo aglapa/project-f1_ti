@@ -13,4 +13,4 @@ create table if not exists f1_races (
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 insert into f1_races (year, round, session, name, ses_name, date, time, time_shift) values
-(2027, 0, 'T1', 'FORMULA 1 ARAMCO PRE-SEASON TESTING 2027', 'Testing Day 1', '2027-02-24', NULL,s NULL);
+(2027, 0, 'T1', 'FORMULA 1 ARAMCO PRE-SEASON TESTING 2027', 'Testing Day 1', '2027-02-24', NULL, NULL);
