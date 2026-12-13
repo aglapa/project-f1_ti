@@ -13,7 +13,7 @@ function renderScoreForm(bool $canSave, bool $scoreSaved, string $scoreMessage):
 
 function renderScoreTable(array $topScores): void { ?>
     <h2>Najlepsze wyniki</h2>
-    <table>
+    <table class="highscores-table">
         <tr><th>#</th><th>Nick</th><th>Punkty</th><th>Data</th></tr>
         <?php foreach ($topScores as $i => $row): ?>
             <tr>

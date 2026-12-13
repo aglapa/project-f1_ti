@@ -9,6 +9,7 @@ require_once __DIR__ . '/score_ui.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/style_games.css">
     <link rel="stylesheet" href="/css/themes.css">
+    <link rel="stylesheet" href="/css/style_highscores.css">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <title>Gry o F1 - Tory</title>
 </head>
@@ -49,7 +50,7 @@ require_once __DIR__ . '/score_ui.php';
             <p>Twój wynik: <strong><?= $score ?> / <?= $maxRounds ?></strong></p>
             <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
             <form method="post">
-                <button type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
+                <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
             </form>
         <?php elseif ($currentTrack): ?>
             <img style="width:400px; height:auto;"
@@ -67,10 +68,13 @@ require_once __DIR__ . '/score_ui.php';
                 </select>
                 <button class="przycisk_potwierdz" type="submit">Zgadnij</button>
             </form>
-        <?php else: ?>
-            <p>Za mało torów w bazie danych, aby rozegrać rundy.</p>
-        <?php endif; ?>
-        <?php renderScoreTable($topScores); ?>
+            <hr>
+        <div id="score-table">
+            <?php else: ?>
+                <p>Za mało torów w bazie danych, aby rozegrać rundy.</p>
+            <?php endif; ?>
+            <?php renderScoreTable($topScores); ?>
+        </div>
     </div>
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="/credits.html">Credits/Atrybucje</a></p>
