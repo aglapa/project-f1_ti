@@ -32,7 +32,7 @@ function startNewConnectionsGame(mysqli $conn, array $difficultyLevels): void {
     $_SESSION['conn_solved_ids']  = [];
     $_SESSION['conn_mistakes']    = 0;
     $_SESSION['conn_game_over']   = null; // null | 'won' | 'lost'
-    $_SESSION['conn_score_saved'] = false;
+    $_SESSION['connections_score_saved'] = false;
 
     $res = $conn->query("SELECT id, kategoria, slowo_1, slowo_2, slowo_3, slowo_4 FROM f1_connections ORDER BY RAND() LIMIT 4");
     $rows = [];
@@ -234,7 +234,7 @@ $connScore    = count($_SESSION['conn_solved_ids'] ?? [])
               + ($connGameOver === 'won' ? ($maxMistakes - (int) ($_SESSION['conn_mistakes'] ?? 0)) : 0);
 $canSave      = $connGameOver !== null;
 $scoreMessage = handleScoreSave($conn, 'connections', $connScore, $canSave);
-$scoreSaved   = !empty($_SESSION['conn_score_saved']);
+$scoreSaved   = !empty($_SESSION['connections_score_saved']);
 $topScores    = fetchTopScores($conn, 'connections');
 $conn->close();
 

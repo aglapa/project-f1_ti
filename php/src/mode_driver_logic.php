@@ -34,6 +34,7 @@ $statColumns = [
 function startNewDriverGame(mysqli $conn): void {
     $_SESSION['driver_guesses'] = [];
     $_SESSION['driver_game_over'] = null; // null | 'won' | 'lost'
+    $_SESSION['driver_score_saved'] = false;
     unset($_SESSION['target_driver_id']);
 
     $res = $conn->query("SELECT id FROM f1_drivers ORDER BY RAND() LIMIT 1");

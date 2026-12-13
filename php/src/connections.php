@@ -106,8 +106,8 @@ require_once __DIR__ . '/score_ui.php';
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
-            <hr>
         </div>
+        <hr>
         <div id="score-table">
             <?php renderScoreTable($topScores); ?>
         </div>
