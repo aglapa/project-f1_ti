@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/mode_connections_logic.php';
+require_once __DIR__ . '/score_ui.php';
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -8,6 +9,7 @@ require_once __DIR__ . '/mode_connections_logic.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/style_games.css">
     <link rel="stylesheet" href="/css/themes.css">
+    <link rel="stylesheet" href="/css/style_highscores.css">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <title>Gry o F1 - Connections</title>
 </head>
@@ -97,12 +99,17 @@ require_once __DIR__ . '/mode_connections_logic.php';
                         <button type="button" class="przycisk_potwierdz" id="clear-btn">Odznacz</button>
                         <button type="button" class="przycisk_potwierdz" id="submit-btn" disabled>Sprawdź (0/4)</button>
                     <?php else: ?>
+                        <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
                         <form method="post">
                             <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
                         </form>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
+        </div>
+        <hr>
+        <div id="score-table">
+            <?php renderScoreTable($topScores); ?>
         </div>
     </div>
 
@@ -173,17 +180,6 @@ require_once __DIR__ . '/mode_connections_logic.php';
             div.appendChild(title);
             div.appendChild(words);
             solvedList.appendChild(div);
-        }
-
-        function showRestartButton() {
-            if (grid) grid.remove();
-            if (controlsEl) {
-                controlsEl.innerHTML = `
-                    <form method="post">
-                        <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
-                    </form>
-                `;
-            }
         }
 
         if (grid) {
@@ -258,12 +254,12 @@ require_once __DIR__ . '/mode_connections_logic.php';
                         appendCategoryBanner(data.solved_category, false);
 
                         if (data.game_over === 'won') {
-                            showRestartButton();
+                            setTimeout(() => window.location.assign(window.location.pathname), 1200);
                             return;
                         }
                     } else if (data.game_over === 'lost') {
                         (data.remaining_categories || []).forEach(cat => appendCategoryBanner(cat, true));
-                        showRestartButton();
+                        setTimeout(() => window.location.assign(window.location.pathname), 1200);
                         return;
                     }
                 } catch (err) {

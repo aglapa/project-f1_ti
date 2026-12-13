@@ -1,0 +1,32 @@
+.highscores-table td{
+    background-color: rgba(0, 0, 0, 0.20);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    min-height: 3%;
+    padding: 8px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: break-word;
+}
+.highscores-table th{
+    background-color: rgba(0, 0, 0, 0.30);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    min-height: 3%;
+    padding: 8px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: break-word;
+}
+.highscores-table {
+    width: 100%;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+}
+#content-srodkowy hr{ 
+    border: 1px solid rgba(0, 0, 0, 0.20);
+    margin: 20px 0;
+}

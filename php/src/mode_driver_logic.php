@@ -3,6 +3,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/highscores_backup.php';
+
 $maxAttempts = 6;
 
 $servername = getenv('DB_HOST');
@@ -15,6 +17,7 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 $conn->set_charset("utf8mb4");
+restoreScoresIfEmpty($conn);    
 
 $statColumns = [
     'gp_udzial'                       => ['label' => 'GP', 'type' => 'more'],
@@ -31,6 +34,7 @@ $statColumns = [
 function startNewDriverGame(mysqli $conn): void {
     $_SESSION['driver_guesses'] = [];
     $_SESSION['driver_game_over'] = null; // null | 'won' | 'lost'
+    $_SESSION['driver_score_saved'] = false;
     unset($_SESSION['target_driver_id']);
 
     $res = $conn->query("SELECT id FROM f1_drivers ORDER BY RAND() LIMIT 1");
@@ -171,7 +175,11 @@ if ($listRes) {
         $allDrivers[] = $r;
     }
 }
-
+$driverScore  = $maxAttempts - count($_SESSION['driver_guesses'] ?? []) + 1;
+$canSave      = ($_SESSION['driver_game_over'] ?? null) === 'won';
+$scoreMessage = handleScoreSave($conn, 'driver', $driverScore, $canSave);
+$scoreSaved   = !empty($_SESSION['driver_score_saved']);
+$topScores    = fetchTopScores($conn, 'driver');
 $conn->close();
 
 $guesses        = $_SESSION['driver_guesses'] ?? [];

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/mode_driver_logic.php';
+require_once __DIR__ . '/score_ui.php';
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -8,6 +9,7 @@ require_once __DIR__ . '/mode_driver_logic.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/style_games.css">
     <link rel="stylesheet" href="/css/themes.css">
+    <link rel="stylesheet" href="/css/style_highscores.css">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <title>Gry o F1 - Kierowcy</title>
 </head>
@@ -50,6 +52,7 @@ require_once __DIR__ . '/mode_driver_logic.php';
             <?php if ($targetDriver): ?>
                 <p style="color: white;">Szukany kierowca: <strong><?= htmlspecialchars($targetDriver['imie_nazwisko'], ENT_QUOTES, 'UTF-8') ?></strong></p>
             <?php endif; ?>
+            <?php renderScoreForm($canSave, $scoreSaved, $scoreMessage); ?>
             <form method="post">
                 <button class="przycisk_potwierdz" type="submit" name="restart" value="1">Zagraj jeszcze raz</button>
             </form>
@@ -97,6 +100,10 @@ require_once __DIR__ . '/mode_driver_logic.php';
                 </tbody>
             </table>
         <?php endif; ?>
+        <hr>
+        <div id="score-table">
+            <?php renderScoreTable($topScores); ?>
+        </div>
     </div>
     <footer>
         <p>Stworzone jako zaliczenie projektu z technologii internetowych przez Kacpra Grabelus, Bartosza Gutmańskiego oraz Adama Glapę. <a id="link_footer" href="/credits.html">Credits/Atrybucje</a></p>
